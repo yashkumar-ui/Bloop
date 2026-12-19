@@ -2,7 +2,7 @@
 
 A browser desktop built with Next.js App Router, React and strict TypeScript.
 
-Run `npm ci` and `npm run dev` from this directory. Use `npm run typecheck` and `npm run build` before releasing. Run `npm start` to preview a build. Both commands use http://127.0.0.1:3091/. Reuse the running development server for live updates. Stop it with Ctrl+C before switching modes.
+Use Node.js 22 (`nvm use`). Run `npm ci` and `npm run dev` from this directory. Use `npm run typecheck` and `npm run build` before releasing. Run `npm start` to preview a build. Both commands use http://127.0.0.1:3091/. Reuse the running development server for live updates. Stop it with Ctrl+C before switching modes.
 
 ## Styling and animation
 
