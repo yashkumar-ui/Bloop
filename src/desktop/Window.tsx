@@ -20,9 +20,10 @@ type Props = {
   children: ReactNode;
 };
 type Box = { left: number; top: number; width: number; height: number };
-const trafficLight = `grid h-8 w-[26px] place-items-center before:size-3.5 before:rounded-full
+const trafficLight = `grid h-8 w-[26px] place-items-center
+ before:col-start-1 before:row-start-1 before:size-3.5 before:rounded-full
  compact:h-10 compact:w-[34px] compact:before:size-5
- [&_svg]:absolute [&_svg]:size-3 [&_svg]:opacity-0 group-hover:[&_svg]:opacity-100
+ [&_svg]:col-start-1 [&_svg]:row-start-1 [&_svg]:size-3 [&_svg]:opacity-0 group-hover:[&_svg]:opacity-100
  focus-visible:[&_svg]:opacity-100 compact:[&_svg]:opacity-100`;
 const handles = {
   n: "top-0 inset-x-2.5 h-1.5 cursor-ns-resize",
