@@ -61,3 +61,7 @@ Test with two separate browser profiles. Sign into the same account in both, sav
 Click the menu-bar clock to see notifications, or open Bloop → Edit Widgets. Toggle Clock, Calendar, Reminders and Focus Timer using the buttons under the previews. Choose Done and drag a widget’s top grip onto a free cell or another widget. With keyboard focus on the grip, the arrow keys move the widget. To remove a widget, use Edit Widgets again.
 
 The calendar arrows change the month. Click its month label to return to today. Focus Timer offers 5, 15 and 25 minutes. Reminders use local time. Completed timers and due reminders generate in-app alerts. If Bloop is closed, missed alerts appear on return. Notifications are kept on this device, with up to 40 history items. Widget positions, pending reminders, and timer state are saved in browser storage per account or guest, independently of Supabase preferences.
+
+## Netlify hosting
+
+Netlify uses Node 22 and sets BLOOP_STATIC_EXPORT=true to export the browser app to out/. This includes index.html, Next.js bundles and public assets. Static hosting serves original images directly. Local development and npm start retain the normal Next.js server. Revisit the hosting configuration before adding server routes or server-only authentication.

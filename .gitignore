@@ -30,3 +30,5 @@ next-env.d.ts
 .env
 .env.*
 !.env.example
+
+/out/
