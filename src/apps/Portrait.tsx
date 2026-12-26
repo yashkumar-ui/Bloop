@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useSystem } from "../desktop/System";
 export default function Portrait({
   size = "normal",
@@ -8,20 +9,24 @@ export default function Portrait({
   photo?: string;
   avatar?: string;
 }) {
-  const { profile, prefs } = useSystem();
-  const src = photo ?? prefs.photo;
+  const { profile, prefs, googlePhoto } = useSystem();
+  const choice = avatar ?? profile.avatar;
+  const src = (photo ?? prefs.photo) || (choice === "google" ? googlePhoto : "");
+  const [failed, setFailed] = useState<string>();
   return (
     <div
       className={`portrait ${{ normal: "", small: "size-6! text-sm!", account: "mx-auto size-19! text-[44px]!", large: "size-[clamp(72px,12dvh,116px)]! border-2 border-white/45 text-[clamp(38px,6dvh,64px)]! shadow-xl" }[size]}`}
     >
-      {src ? (
+      {src && src !== failed ? (
         <img
           className="size-full min-h-0 object-cover"
           alt="Profile photo"
+          referrerPolicy="no-referrer"
+          onError={() => setFailed(src)}
           src={src}
         />
       ) : (
-        (avatar ?? profile.avatar)
+        (choice === "google" ? "🌊" : choice)
       )}
     </div>
   );

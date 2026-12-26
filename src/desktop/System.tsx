@@ -34,6 +34,13 @@ function useAuth() {
     const callback = new URLSearchParams(location.search).has("code");
     const failed = new URLSearchParams(location.search).has("error");
     const { data } = client.auth.onAuthStateChange((event, session) => {
+      // Let Supabase finish its PKCE exchange before clearing one-use parameters.
+      if (event === "INITIAL_SESSION" && (callback || failed)) {
+        const url = new URL(location.href);
+        for (const key of ["code", "error", "error_code", "error_description"])
+          url.searchParams.delete(key);
+        history.replaceState(history.state, "", url);
+      }
       setUser(session?.user ?? null);
       if (session) setLogin(false);
       else if (event === "INITIAL_SESSION") {
@@ -80,13 +87,24 @@ function useModel(auth: ReturnType<typeof useAuth>) {
       if (profile) edit(JSON.parse(profile));
     } catch {}
   }, []);
+  const google = user?.identities?.find(
+    (identity) => identity.provider === "google",
+  )?.identity_data;
+  const googlePhoto = [
+    google?.picture,
+    google?.avatar_url,
+    user?.user_metadata.picture,
+    user?.user_metadata.avatar_url,
+  ].find((url): url is string =>
+    typeof url === "string" && /^https:\/\/lh[0-9]+\.googleusercontent\.com\//i.test(url),
+  );
   const profile = user
     ? {
         name:
           user.user_metadata.full_name ||
           user.email?.split("@")[0] ||
           "Bloop user",
-        avatar: user.user_metadata.bloop_avatar || "🌊",
+        avatar: user.user_metadata.bloop_avatar || (googlePhoto ? "google" : "🌊"),
       }
     : guest;
   async function save(name: string, avatar: string, photo?: string) {
@@ -105,6 +123,7 @@ function useModel(auth: ReturnType<typeof useAuth>) {
     prefs,
     update,
     profile,
+    googlePhoto,
     save,
     ...auth,
     ready,

@@ -130,7 +130,7 @@ export function Login() {
 }
 
 export default function Account() {
-  const { profile, user, save, setLogin, status, prefs, sync, ready } =
+  const { profile, googlePhoto, user, save, setLogin, status, prefs, sync, ready } =
     useSystem();
   const [name, rename] = useState<string>(profile.name);
   const [avatar, pick] = useState<string>(profile.avatar);
@@ -190,6 +190,23 @@ export default function Account() {
           Remove photo
         </button>
       )}
+      {googlePhoto && (
+        <button
+          type="button"
+          className="mx-auto my-2 block rounded-full px-3 py-1 text-sm text-blue-500 hover:bg-blue-500/10"
+          aria-pressed={avatar === "google" && !(photo ?? prefs.photo)}
+          disabled={busy || !ready}
+          onClick={() => {
+            pick("google");
+            select("");
+            notify("Save profile to use your Google photo");
+          }}
+        >
+          {avatar === "google" && !(photo ?? prefs.photo)
+            ? "✓ Google photo"
+            : "Use Google photo"}
+        </button>
+      )}
       {user && <small role="status">{sync}</small>}
       <p>{user?.email || "Guest profile · Stored on this device"}</p>
       <form
@@ -226,7 +243,7 @@ export default function Account() {
             <button
               type="button"
               key={a}
-              aria-pressed={a === avatar}
+              aria-pressed={a === avatar && !(photo ?? prefs.photo)}
               onClick={() => {
                 pick(a);
                 select("");
